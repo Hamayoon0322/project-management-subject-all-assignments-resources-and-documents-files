@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="A practical starter kit of core documents and templates for a new software and IT company.">
+<title>New IT Company — Core Documentation Starter Kit</title>
+<style>
+:root{
+  --navy:#10243a;--navy2:#183651;--blue:#2563eb;--blue-soft:#eaf1ff;
+  --ink:#172536;--muted:#617184;--line:#e1e8ef;--paper:#fff;
+  --bg:#f4f7fb;--green:#16845b;--green-soft:#e8f7f0;--amber:#9a6412;
+  --amber-soft:#fff5df;--shadow:0 12px 34px rgba(16,36,58,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,36,58,.97);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.01em}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#2563eb);display:grid;place-items:center;font-weight:900;color:white}
+.navlinks{display:flex;gap:18px;align-items:center;font-size:.9rem;color:#d6e1ed}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:#fff}
+.menu-btn{display:none;background:transparent;color:#fff;border:1px solid #587087;border-radius:10px;padding:7px 10px}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(59,130,246,.32),transparent 28%),linear-gradient(125deg,#10243a,#183c5b);color:#fff;padding:72px 22px 62px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.5fr .8fr;gap:40px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;color:#9ec5ff}
+h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.08;letter-spacing:-.04em;margin:14px 0 18px}
+.hero p{font-size:1.08rem;color:#d9e5f1;max-width:720px;margin:0}
+.hero-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px}
+.hero-card strong{font-size:2.6rem;display:block;line-height:1.2}
+.hero-card span{color:#d9e5f1}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+main{max-width:1180px;margin:auto;padding:38px 22px 70px}
+.intro{display:flex;justify-content:space-between;gap:25px;align-items:flex-start;margin-bottom:26px}
+.intro h2{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+.intro p{color:var(--muted);margin:0;max-width:720px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+.search input:focus{border-color:#79a5f5;box-shadow:0 0 0 3px #dce8ff}
+.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:1.6rem;color:#718096}
+.filter{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:650}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 17px;min-width:220px;box-shadow:0 4px 14px rgba(16,36,58,.03)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;font-weight:750}
+.track{height:8px;background:#edf1f5;border-radius:99px;margin-top:10px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22a06b);border-radius:99px;transition:width .2s}
+.section{margin-top:38px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:15px}
+.section-head h2{font-size:1.45rem;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:.94rem}
+.pill{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:99px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+.pill.blue{background:var(--blue-soft);color:#2456b2}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 3px 12px rgba(16,36,58,.025);display:flex;gap:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.item:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cbd9e8}
+.item.done{border-color:#a8dfc5;background:#fbfffd}
+.check{flex:0 0 23px;height:23px;border:1.7px solid #aab8c7;border-radius:7px;margin-top:3px;display:grid;place-items:center;background:#fff}
+.check input{appearance:none;width:100%;height:100%;margin:0;cursor:pointer}
+.check:has(input:checked){background:var(--green);border-color:var(--green)}
+.check:has(input:checked):after{content:"✓";position:absolute;color:white;font-size:14px;font-weight:900;pointer-events:none}
+.item-body{min-width:0;flex:1}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h3{margin:0;font-size:1.04rem;line-height:1.35}
+.num{color:#91a0b0;font-size:.78rem;font-weight:800;white-space:nowrap}
+.item p{color:var(--muted);font-size:.91rem;margin:8px 0 10px}
+.includes{font-size:.84rem;color:#415367;margin:0;padding-left:18px}
+.includes li{margin:2px 0}
+.why{font-size:.82rem;color:#2456b2;background:#f1f6ff;border-radius:9px;padding:8px 10px;margin-top:11px}
+.callout{border:1px solid #f0d69c;background:var(--amber-soft);border-radius:16px;padding:18px 20px;margin-top:26px}
+.callout strong{color:#71480d}.callout p{margin:5px 0 0;color:#6f5a35;font-size:.92rem}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}
+.phase h3{margin:8px 0 6px;font-size:1.02rem}
+.phase p{color:var(--muted);font-size:.9rem;margin:0}
+.phase ul{padding-left:18px;margin:12px 0 0;font-size:.88rem}
+.phase li{margin:4px 0}
+.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.step:before{counter-increment:step;content:counter(step);width:27px;height:27px;border-radius:9px;background:var(--blue-soft);color:#2456b2;display:grid;place-items:center;font-weight:850;margin-bottom:9px}
+.step strong{display:block;font-size:.94rem}.step span{font-size:.84rem;color:var(--muted)}
+.footer{background:#10243a;color:#d8e4ef;padding:28px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer small{color:#a9bbcc}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:800px){
+ .hero-inner{grid-template-columns:1fr}.hero-card{max-width:360px}
+ .navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);padding:15px 22px 20px;flex-direction:column;align-items:flex-start}
+ .navlinks.open{display:flex}.menu-btn{display:block}
+ .cards{grid-template-columns:1fr}.phase-grid{grid-template-columns:1fr}
+ .workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro{display:block}.progress-card{margin-top:18px}
+}
+@media(max-width:480px){
+ main{padding:28px 15px 55px}.hero{padding:52px 17px 45px}.nav{padding:10px 15px}
+ .hero-card{padding:18px}.workflow{grid-template-columns:1fr}
+ .item{padding:16px;gap:11px}.section-head{align-items:flex-start;flex-direction:column}
+ .filter{flex:1}
+}
+@media print{
+ .topbar,.hero-actions,.toolbar,.check,.footer{display:none!important}
+ body{background:#fff;color:#111}.hero{background:#fff;color:#111;padding:20px 0}
+ .hero p,.hero-card span{color:#444}.hero-card{border:1px solid #bbb;color:#111}
+ main{padding:10px 0}.item,.phase,.step{break-inside:avoid;box-shadow:none}
+ .cards{grid-template-columns:repeat(2,1fr)}.section{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav" aria-label="Main navigation">
+    <div class="brand"><div class="brand-mark">IT</div><span>Company Starter Kit</span></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#starter">15 core artifacts</a><a href="#extras">Extra tools</a><a href="#roadmap">Roadmap</a><a href="#workflow">How they fit</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Practical guide for new software & IT businesses</div>
+      <h1>Build your company’s professional foundation.</h1>
+      <p>A focused starter kit of the documents, templates, and business tools a new IT company needs to introduce itself, approach clients, win its first project, and deliver that work professionally.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#starter">Explore the 15 artifacts ↓</a>
+        <button class="btn btn-ghost" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <strong>15</strong><span>core company artifacts</span>
+      <div style="height:1px;background:rgba(255,255,255,.2);margin:17px 0"></div>
+      <strong>3</strong><span>stages: establish, win, deliver</span>
+      <div style="height:1px;background:rgba(255,255,255,.2);margin:17px 0"></div>
+      <strong>2</strong><span>additional tools to manage leads and protect confidential information</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="intro" id="starter">
+    <div>
+      <h2>The 15 essential artifacts</h2>
+      <p>These are the recommended starting documents—not a requirement to create everything perfectly on day one. Use the checklist to track what your founding team has prepared.</p>
+    </div>
+    <div class="progress-card">
+      <div class="progress-head"><span>Starter kit progress</span><span id="progressText">0 of 15</span></div>
+      <div class="track"><span id="progressBar"></span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search"><input id="searchInput" type="search" placeholder="Search artifacts, purposes, or contents…" aria-label="Search artifacts"></div>
+    <select class="filter" id="stageFilter" aria-label="Filter by stage">
+      <option value="all">All stages</option><option value="foundation">Company foundation</option><option value="business">Win projects</option><option value="delivery">Deliver projects</option>
+    </select>
+    <button class="filter" id="clearChecks">Clear checklist</button>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><div><h2>A. Company identity and foundation</h2><p>Establish who you are, how the founders work together, and how the company is presented.</p></div><span class="pill">Start here</span></div>
+    <div class="cards">
+      <article class="item" data-stage="foundation" data-search="logo brand identity colors typography letterhead business card email signature">
+        <label class="check" title="Mark as prepared"><input type="checkbox" data-id="1" aria-label="Logo and brand identity completed"></label><div class="item-body"><div class="item-top"><h3>1. Company Logo & Brand Identity Kit</h3><span class="num">01 / 15</span></div><p>The visual identity used consistently across the company's website, proposals, reports, and communications.</p><ul class="includes"><li>Primary and alternative logo versions</li><li>Brand colors and typography</li><li>Letterhead, business card, and email signature</li><li>Document cover and presentation styling</li></ul></div>
+      </article>
+      <article class="item" data-stage="foundation" data-search="company profile overview mission vision services technologies team contact">
+        <label class="check"><input type="checkbox" data-id="2" aria-label="Company profile completed"></label><div class="item-body"><div class="item-top"><h3>2. Company Profile</h3><span class="num">02 / 15</span></div><p>The main introduction to your company, normally shared as a polished PDF.</p><ul class="includes"><li>Company overview, mission, and vision</li><li>Services and technology capabilities</li><li>Team introduction and differentiators</li><li>Contact information and online presence</li></ul></div>
+      </article>
+      <article class="item" data-stage="foundation" data-search="company charter founders agreement ownership roles responsibilities decisions profit loss intellectual property">
+        <label class="check"><input type="checkbox" data-id="3" aria-label="Company charter and founders agreement completed"></label><div class="item-body"><div class="item-top"><h3>3. Company Charter / Founders’ Agreement</h3><span class="num">03 / 15</span></div><p>Defines the founders’ relationship and the basic rules for running the business.</p><ul class="includes"><li>Founders, ownership, and contributions</li><li>Roles, responsibilities, and decision-making</li><li>Profit/loss distribution and expense rules</li><li>Intellectual property, exits, and disputes</li></ul><div class="why">Keep this distinct from formal registration documents and the company's legally adopted Articles of Association.</div></div>
+      </article>
+      <article class="item" data-stage="foundation" data-search="organization organizational structure team profiles cv resume roles chart">
+        <label class="check"><input type="checkbox" data-id="4" aria-label="Organizational structure and team profiles completed"></label><div class="item-body"><div class="item-top"><h3>4. Organizational Structure & Team Profiles</h3><span class="num">04 / 15</span></div><p>Shows how the company is organized and who is responsible for each function.</p><ul class="includes"><li>Simple organization chart</li><li>Founder and team-member profiles</li><li>CVs/resumes and relevant qualifications</li><li>Responsibilities and contact details</li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>B. Business development and winning projects</h2><p>Use these materials to introduce your capabilities and persuade clients to select your company.</p></div><span class="pill blue">Client acquisition</span></div>
+    <div class="cards">
+      <article class="item" data-stage="business" data-search="capability statement competencies services technical expertise qualifications registration">
+        <label class="check"><input type="checkbox" data-id="5" aria-label="Capability statement completed"></label><div class="item-body"><div class="item-top"><h3>5. Company Capability Statement</h3><span class="num">05 / 15</span></div><p>A concise one- or two-page summary of why your company is qualified for a particular kind of work.</p><ul class="includes"><li>Core competencies and services</li><li>Technical expertise and team qualifications</li><li>Relevant demonstrations or experience</li><li>Registration details and contact information</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="portfolio projects case studies website mobile app software screenshots demonstrations">
+        <label class="check"><input type="checkbox" data-id="6" aria-label="Company portfolio completed"></label><div class="item-body"><div class="item-top"><h3>6. Company Portfolio</h3><span class="num">06 / 15</span></div><p>Evidence of what the team can design, develop, and deliver.</p><ul class="includes"><li>Websites, mobile apps, software, and AI demos</li><li>Screenshots, links, and short demonstrations</li><li>Problem, solution, technology, and outcome</li><li>Clearly label academic, prototype, and client work</li></ul><div class="why">A new company can show student projects and internal prototypes honestly—do not describe them as paid client engagements.</div></div>
+      </article>
+      <article class="item" data-stage="business" data-search="services pricing catalog web development mobile custom software AI automation consulting maintenance">
+        <label class="check"><input type="checkbox" data-id="7" aria-label="Services and pricing catalog completed"></label><div class="item-body"><div class="item-top"><h3>7. Services & Pricing Catalog</h3><span class="num">07 / 15</span></div><p>Explains what the company offers and how services are priced.</p><ul class="includes"><li>Web and mobile development</li><li>Custom software, AI, and automation</li><li>UI/UX, IT consulting, maintenance, and support</li><li>Indicative rates or pricing models, where appropriate</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="company introduction presentation powerpoint meeting clients partners">
+        <label class="check"><input type="checkbox" data-id="8" aria-label="Company presentation completed"></label><div class="item-body"><div class="item-top"><h3>8. Company Introduction Presentation</h3><span class="num">08 / 15</span></div><p>A concise slide deck for meetings with government, NGOs, private businesses, and potential partners.</p><ul class="includes"><li>Who we are and what we do</li><li>Services, team, and capabilities</li><li>Portfolio and reasons to work with us</li><li>Contact details and next steps</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="technical project proposal RFP response executive summary solution scope methodology deliverables">
+        <label class="check"><input type="checkbox" data-id="9" aria-label="Technical proposal template completed"></label><div class="item-body"><div class="item-top"><h3>9. Project / Technical Proposal Template</h3><span class="num">09 / 15</span></div><p>Explains the client's problem and how your company proposes to solve it.</p><ul class="includes"><li>Executive summary and understanding of needs</li><li>Proposed solution, scope, and methodology</li><li>Technology, deliverables, and timeline</li><li>Team, quality assurance, and risks</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="financial proposal quotation budget cost payment schedule taxes total price">
+        <label class="check"><input type="checkbox" data-id="10" aria-label="Financial proposal and quotation template completed"></label><div class="item-body"><div class="item-top"><h3>10. Financial Proposal / Quotation Template</h3><span class="num">10 / 15</span></div><p>Shows the price and the basis for the proposed project cost.</p><ul class="includes"><li>Labor, development, and infrastructure costs</li><li>Hosting, licenses, and maintenance</li><li>Taxes and other applicable expenses</li><li>Total price, validity period, and payment schedule</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="project agreement contract parties scope deliverables timeline price payment confidentiality intellectual property signatures">
+        <label class="check"><input type="checkbox" data-id="11" aria-label="Project agreement template completed"></label><div class="item-body"><div class="item-top"><h3>11. Project Agreement / Contract Template</h3><span class="num">11 / 15</span></div><p>Creates the formal contractual relationship between your company and the client.</p><ul class="includes"><li>Parties, scope, deliverables, and timeline</li><li>Price, payment terms, and responsibilities</li><li>Confidentiality and intellectual property</li><li>Changes, termination, disputes, and signatures</li></ul><div class="why">Have a qualified legal professional review this template for the applicable law and contract jurisdiction before use.</div></div>
+      </article>
+      <article class="item" data-stage="business" data-search="statement of work SOW tasks scope exclusions milestones deliverables acceptance criteria">
+        <label class="check"><input type="checkbox" data-id="12" aria-label="Statement of work template completed"></label><div class="item-body"><div class="item-top"><h3>12. Statement of Work (SOW) Template</h3><span class="num">12 / 15</span></div><p>Describes the specific work to be performed under an agreement.</p><ul class="includes"><li>Tasks, scope, and exclusions</li><li>Milestones, deliverables, and deadlines</li><li>Client and provider responsibilities</li><li>Acceptance criteria and sign-off process</li></ul><div class="why">The contract sets the overall legal terms; the SOW describes the project work in detail.</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>C. Project execution and client reporting</h2><p>Prepare these before delivery begins so the client receives clear communication and a professional handover.</p></div><span class="pill blue">After winning work</span></div>
+    <div class="cards">
+      <article class="item" data-stage="delivery" data-search="project status progress weekly monthly report completed ongoing upcoming timeline risks budget decisions">
+        <label class="check"><input type="checkbox" data-id="13" aria-label="Project status report template completed"></label><div class="item-body"><div class="item-top"><h3>13. Project Status / Progress Report Template</h3><span class="num">13 / 15</span></div><p>Gives the client a regular, concise view of project health and progress.</p><ul class="includes"><li>Reporting period and overall status</li><li>Completed, ongoing, and upcoming work</li><li>Timeline and budget status</li><li>Risks, issues, blockers, and decisions needed</li></ul></div>
+      </article>
+      <article class="item" data-stage="delivery" data-search="meeting minutes action items agenda participants decisions owners deadlines">
+        <label class="check"><input type="checkbox" data-id="14" aria-label="Meeting minutes template completed"></label><div class="item-body"><div class="item-top"><h3>14. Meeting Minutes & Action Items Template</h3><span class="num">14 / 15</span></div><p>Creates a reliable written record of client and internal meetings.</p><ul class="includes"><li>Date, participants, and agenda</li><li>Key discussions and decisions</li><li>Action items and responsible people</li><li>Due dates and next meeting</li></ul></div>
+      </article>
+      <article class="item" data-stage="delivery" data-search="project delivery acceptance handover certificate source code documentation deployment user manual outstanding issues signatures">
+        <label class="check"><input type="checkbox" data-id="15" aria-label="Project handover and acceptance template completed"></label><div class="item-body"><div class="item-top"><h3>15. Project Delivery & Acceptance / Handover Template</h3><span class="num">15 / 15</span></div><p>Records what has been delivered and whether the client has accepted it.</p><ul class="includes"><li>Delivered software, files, and documentation</li><li>Deployment details and user instructions</li><li>Known issues and remaining obligations</li><li>Acceptance date and authorized signatures</li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="callout">
+    <strong>Legal and procurement note</strong>
+    <p>The 15 artifacts are a practical business starter kit, not a substitute for legal registration or tender-specific requirements. Obtain the applicable company registration, operating license, and tax documents. Government, NGO, and international tenders may require additional forms, eligibility evidence, declarations, bid security, or specific proposal formats. Always follow the actual solicitation instructions.</p>
+  </div>
+
+  <section class="section" id="extras">
+    <div class="section-head"><div><h2>Two extra tools worth creating immediately</h2><p>They are not part of the 15 formal artifacts, but they make business development much easier.</p></div><span class="pill">Recommended extras</span></div>
+    <div class="cards">
+      <article class="item" data-stage="business" data-search="CRM client deal tracker lead pipeline opportunity follow up estimated value">
+        <div class="item-body"><div class="item-top"><h3>Client & Deal Tracker (simple CRM)</h3><span class="pill blue">Extra 1</span></div><p>A spreadsheet to keep track of every potential client and business opportunity.</p><ul class="includes"><li>Organization and contact person</li><li>Project/opportunity and estimated value</li><li>Stage: new lead, contacted, proposal sent, negotiation, won, or lost</li><li>Next action, owner, and follow-up date</li></ul></div>
+      </article>
+      <article class="item" data-stage="business" data-search="NDA non disclosure agreement confidential information client data">
+        <div class="item-body"><div class="item-top"><h3>Non-Disclosure Agreement (NDA)</h3><span class="pill blue">Extra 2</span></div><p>Protects confidential information shared during early discussions or while delivering a project.</p><ul class="includes"><li>What information is confidential</li><li>Permitted use and who may access it</li><li>Exclusions, duration, and return/deletion</li><li>Applicable law and signatures</li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="section-head"><div><h2>A realistic preparation roadmap</h2><p>Build the essentials first. Add more formal systems as the company grows and the clients you target require them.</p></div></div>
+    <div class="phase-grid">
+      <article class="phase"><span class="pill">Phase 1</span><h3>Before approaching clients</h3><p>Establish your identity and prove your basic capabilities.</p><ul><li>Logo and brand kit</li><li>Founders' agreement and legal setup</li><li>Company profile and team CVs</li><li>Capability statement and portfolio</li><li>Services catalog and presentation</li><li>Client/deal tracker</li></ul></article>
+      <article class="phase"><span class="pill blue">Phase 2</span><h3>Before bidding or signing</h3><p>Prepare to price work, submit offers, and agree clear terms.</p><ul><li>Technical proposal template</li><li>Financial proposal and quotation</li><li>Project agreement and SOW</li><li>NDA where appropriate</li><li>Tender-specific compliance checklist</li></ul></article>
+      <article class="phase"><span class="pill">Phase 3</span><h3>When delivering projects</h3><p>Communicate progress, record decisions, and close work properly.</p><ul><li>Status/progress reports</li><li>Meeting minutes and action items</li><li>Delivery and acceptance records</li><li>Later: quality, security, HR, and continuity policies</li></ul></article>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="section-head"><div><h2>How the documents fit together</h2><p>A simple view of the journey from introducing your company to completing the first contract.</p></div></div>
+    <div class="workflow">
+      <div class="step"><strong>Introduce the company</strong><span>Logo, profile, capability statement, portfolio, presentation.</span></div>
+      <div class="step"><strong>Understand the opportunity</strong><span>Client discussion, requirements, NDA if needed, deal tracker.</span></div>
+      <div class="step"><strong>Submit an offer</strong><span>Technical proposal, financial proposal, tender documents.</span></div>
+      <div class="step"><strong>Agree and deliver</strong><span>Contract, SOW, status reports, meeting minutes, handover.</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="callout" style="background:#edf5ff;border-color:#cbdcf7">
+      <strong style="color:#1d4e91">Practical document-management tip</strong>
+      <p style="color:#405d7d">Keep editable master files in a shared, access-controlled company folder. Use consistent branding, file names, version numbers, dates, and an authorized approver. Share PDF copies externally unless the client specifically requests an editable format. Do not place passwords, private keys, or sensitive client data in general company templates.</p>
+    </div>
+  </section>
+  <div class="empty" id="emptyState">No matching artifacts. Try another search term or choose a different stage.</div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner"><div><strong>Company Starter Kit</strong><br><small>A practical starting point for a new software and IT company.</small></div><small>Prepared as a shareable guide for founders, team members, and students.<br>Adapt all documents to your company and each client's requirements.</small></div>
+</footer>
+<script>
+const checks=[...document.querySelectorAll('input[type="checkbox"][data-id]')];
+const progressText=document.getElementById('progressText');
+const progressBar=document.getElementById('progressBar');
+function updateProgress(){
+ const done=checks.filter(c=>c.checked).length;
+ progressText.textContent=`${done} of ${checks.length}`;
+ progressBar.style.width=`${done/checks.length*100}%`;
+ document.querySelectorAll('.item').forEach(card=>{
+   const input=card.querySelector('input[type="checkbox"]');
+   if(input) card.classList.toggle('done',input.checked);
+ });
+}
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+document.getElementById('clearChecks').addEventListener('click',()=>{
+ checks.forEach(c=>c.checked=false);updateProgress();
+});
+const search=document.getElementById('searchInput');
+const filter=document.getElementById('stageFilter');
+function applyFilters(){
+ const term=search.value.trim().toLowerCase(),stage=filter.value;
+ let shown=0;
+ document.querySelectorAll('.item').forEach(card=>{
+   const matchesText=card.innerText.toLowerCase().includes(term)||(card.dataset.search||'').includes(term);
+   const matchesStage=stage==='all'||card.dataset.stage===stage;
+   const visible=matchesText&&matchesStage;
+   card.style.display=visible?'flex':'none';
+   if(visible)shown++;
+ });
+ document.querySelectorAll('.section').forEach(section=>{
+   const cards=section.querySelector('.cards');
+   if(cards)section.style.display=[...cards.children].some(c=>c.style.display!=='none')?'':'none';
+ });
+ document.getElementById('emptyState').style.display=shown?'none':'block';
+}
+search.addEventListener('input',applyFilters);
+filter.addEventListener('change',applyFilters);
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(open));
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+ navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}));
+updateProgress();
+</script>
+</body>
+</html>
